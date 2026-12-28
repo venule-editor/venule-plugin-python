@@ -1,0 +1,391 @@
+# Colours for Python. How this file works is described in Venule's docs/plugins.md.
+#
+# `text`, `raw`, `form` and `raw form` are the kinds of strings, each with its four quotes. In a
+# `form` there are holes with code, as in f"{name}". Prefixes in capitals, which are rare, only
+# matter where they change how the string is read.
+
+[[context]]
+name = "code"
+numbers = "peach"
+calls = "blue"
+types = "yellow"
+marks = "sub"
+rules = [
+  { at = "#", line = true, ink = "dim", face = "italic" },
+  { at = '"""', enter = 'text long "', ink = "green" },
+  { at = "'''", enter = "text long '", ink = "green" },
+  { at = '"', enter = 'text "', ink = "green" },
+  { at = "'", enter = "text '", ink = "green" },
+  { at = 'b"""', alone = true, enter = 'text long "', ink = "green" },
+  { at = "b'''", alone = true, enter = "text long '", ink = "green" },
+  { at = 'b"', alone = true, enter = 'text "', ink = "green" },
+  { at = "b'", alone = true, enter = "text '", ink = "green" },
+  { at = 'u"""', alone = true, enter = 'text long "', ink = "green" },
+  { at = "u'''", alone = true, enter = "text long '", ink = "green" },
+  { at = 'u"', alone = true, enter = 'text "', ink = "green" },
+  { at = "u'", alone = true, enter = "text '", ink = "green" },
+  { at = 'r"""', alone = true, enter = 'raw long "', ink = "green" },
+  { at = "r'''", alone = true, enter = "raw long '", ink = "green" },
+  { at = 'r"', alone = true, enter = 'raw "', ink = "green" },
+  { at = "r'", alone = true, enter = "raw '", ink = "green" },
+  { at = 'br"""', alone = true, enter = 'raw long "', ink = "green" },
+  { at = "br'''", alone = true, enter = "raw long '", ink = "green" },
+  { at = 'br"', alone = true, enter = 'raw "', ink = "green" },
+  { at = "br'", alone = true, enter = "raw '", ink = "green" },
+  { at = 'rb"""', alone = true, enter = 'raw long "', ink = "green" },
+  { at = "rb'''", alone = true, enter = "raw long '", ink = "green" },
+  { at = 'rb"', alone = true, enter = 'raw "', ink = "green" },
+  { at = "rb'", alone = true, enter = "raw '", ink = "green" },
+  { at = 'R"""', alone = true, enter = 'raw long "', ink = "green" },
+  { at = "R'''", alone = true, enter = "raw long '", ink = "green" },
+  { at = 'R"', alone = true, enter = 'raw "', ink = "green" },
+  { at = "R'", alone = true, enter = "raw '", ink = "green" },
+  { at = 'f"""', alone = true, enter = 'form long "', ink = "green" },
+  { at = "f'''", alone = true, enter = "form long '", ink = "green" },
+  { at = 'f"', alone = true, enter = 'form "', ink = "green" },
+  { at = "f'", alone = true, enter = "form '", ink = "green" },
+  { at = 't"""', alone = true, enter = 'form long "', ink = "green" },
+  { at = "t'''", alone = true, enter = "form long '", ink = "green" },
+  { at = 't"', alone = true, enter = 'form "', ink = "green" },
+  { at = "t'", alone = true, enter = "form '", ink = "green" },
+  { at = 'F"""', alone = true, enter = 'form long "', ink = "green" },
+  { at = "F'''", alone = true, enter = "form long '", ink = "green" },
+  { at = 'F"', alone = true, enter = 'form "', ink = "green" },
+  { at = "F'", alone = true, enter = "form '", ink = "green" },
+  { at = 'fr"""', alone = true, enter = 'raw form long "', ink = "green" },
+  { at = "fr'''", alone = true, enter = "raw form long '", ink = "green" },
+  { at = 'fr"', alone = true, enter = 'raw form "', ink = "green" },
+  { at = "fr'", alone = true, enter = "raw form '", ink = "green" },
+  { at = 'rf"""', alone = true, enter = 'raw form long "', ink = "green" },
+  { at = "rf'''", alone = true, enter = "raw form long '", ink = "green" },
+  { at = 'rf"', alone = true, enter = 'raw form "', ink = "green" },
+  { at = "rf'", alone = true, enter = "raw form '", ink = "green" },
+  { at = 'tr"""', alone = true, enter = 'raw form long "', ink = "green" },
+  { at = "tr'''", alone = true, enter = "raw form long '", ink = "green" },
+  { at = 'tr"', alone = true, enter = 'raw form "', ink = "green" },
+  { at = "tr'", alone = true, enter = "raw form '", ink = "green" },
+  { at = 'rt"""', alone = true, enter = 'raw form long "', ink = "green" },
+  { at = "rt'''", alone = true, enter = "raw form long '", ink = "green" },
+  { at = 'rt"', alone = true, enter = 'raw form "', ink = "green" },
+  { at = "rt'", alone = true, enter = "raw form '", ink = "green" },
+  { at = "@", first = true, word = true, ink = "teal" },
+
+  # These are names too, so they only count at the start of a line and not before a `=`.
+  { at = "match =", first = true, ink = "text" },
+  { at = "case =", first = true, ink = "text" },
+  { at = "type =", first = true, ink = "text" },
+  { at = "match ", first = true, ink = "mauve" },
+  { at = "case ", first = true, ink = "mauve" },
+  { at = "type ", first = true, ink = "mauve" },
+]
+[context.words]
+mauve = """
+and as assert async await break class continue def del elif else except finally for from global if
+import in is lambda nonlocal not or pass raise return try while with yield
+"""
+red = "self cls"
+yellow = "bool bytearray bytes complex dict float frozenset int list object set str tuple"
+peach = "True False None NotImplemented __name__ __file__ __doc__ __debug__"
+
+# The code in an f-string. A pair of braces inside, as of a dict, does not end it.
+[[context]]
+name = "hole"
+end = "}"
+end_ink = "pink"
+line = true
+numbers = "peach"
+calls = "blue"
+types = "yellow"
+marks = "sub"
+rules = [
+  { at = "#", line = true, ink = "dim", face = "italic" },
+  { at = '"""', enter = 'text long "', ink = "green" },
+  { at = "'''", enter = "text long '", ink = "green" },
+  { at = '"', enter = 'text "', ink = "green" },
+  { at = "'", enter = "text '", ink = "green" },
+  { at = 'r"""', alone = true, enter = 'raw long "', ink = "green" },
+  { at = "r'''", alone = true, enter = "raw long '", ink = "green" },
+  { at = 'r"', alone = true, enter = 'raw "', ink = "green" },
+  { at = "r'", alone = true, enter = "raw '", ink = "green" },
+  { at = 'f"""', alone = true, enter = 'form long "', ink = "green" },
+  { at = "f'''", alone = true, enter = "form long '", ink = "green" },
+  { at = 'f"', alone = true, enter = 'form "', ink = "green" },
+  { at = "f'", alone = true, enter = "form '", ink = "green" },
+  { at = "{", enter = "braces", ink = "sub" },
+]
+[context.words]
+mauve = """
+and as assert async await break class continue def del elif else except finally for from global if
+import in is lambda nonlocal not or pass raise return try while with yield
+"""
+red = "self cls"
+yellow = "bool bytearray bytes complex dict float frozenset int list object set str tuple"
+peach = "True False None NotImplemented __name__ __file__ __doc__ __debug__"
+
+[[context]]
+name = "braces"
+end = "}"
+end_ink = "sub"
+line = true
+numbers = "peach"
+calls = "blue"
+types = "yellow"
+marks = "sub"
+rules = [
+  { at = "#", line = true, ink = "dim", face = "italic" },
+  { at = '"""', enter = 'text long "', ink = "green" },
+  { at = "'''", enter = "text long '", ink = "green" },
+  { at = '"', enter = 'text "', ink = "green" },
+  { at = "'", enter = "text '", ink = "green" },
+  { at = 'r"""', alone = true, enter = 'raw long "', ink = "green" },
+  { at = "r'''", alone = true, enter = "raw long '", ink = "green" },
+  { at = 'r"', alone = true, enter = 'raw "', ink = "green" },
+  { at = "r'", alone = true, enter = "raw '", ink = "green" },
+  { at = 'f"""', alone = true, enter = 'form long "', ink = "green" },
+  { at = "f'''", alone = true, enter = "form long '", ink = "green" },
+  { at = 'f"', alone = true, enter = 'form "', ink = "green" },
+  { at = "f'", alone = true, enter = "form '", ink = "green" },
+  { at = "{", enter = "braces", ink = "sub" },
+]
+[context.words]
+mauve = """
+and as assert async await break class continue def del elif else except finally for from global if
+import in is lambda nonlocal not or pass raise return try while with yield
+"""
+red = "self cls"
+yellow = "bool bytearray bytes complex dict float frozenset int list object set str tuple"
+peach = "True False None NotImplemented __name__ __file__ __doc__ __debug__"
+
+[[context]]
+name = "long hole"
+end = "}"
+end_ink = "pink"
+numbers = "peach"
+calls = "blue"
+types = "yellow"
+marks = "sub"
+rules = [
+  { at = "#", line = true, ink = "dim", face = "italic" },
+  { at = '"""', enter = 'text long "', ink = "green" },
+  { at = "'''", enter = "text long '", ink = "green" },
+  { at = '"', enter = 'text "', ink = "green" },
+  { at = "'", enter = "text '", ink = "green" },
+  { at = 'r"""', alone = true, enter = 'raw long "', ink = "green" },
+  { at = "r'''", alone = true, enter = "raw long '", ink = "green" },
+  { at = 'r"', alone = true, enter = 'raw "', ink = "green" },
+  { at = "r'", alone = true, enter = "raw '", ink = "green" },
+  { at = 'f"""', alone = true, enter = 'form long "', ink = "green" },
+  { at = "f'''", alone = true, enter = "form long '", ink = "green" },
+  { at = 'f"', alone = true, enter = 'form "', ink = "green" },
+  { at = "f'", alone = true, enter = "form '", ink = "green" },
+  { at = "{", enter = "long braces", ink = "sub" },
+]
+[context.words]
+mauve = """
+and as assert async await break class continue def del elif else except finally for from global if
+import in is lambda nonlocal not or pass raise return try while with yield
+"""
+red = "self cls"
+yellow = "bool bytearray bytes complex dict float frozenset int list object set str tuple"
+peach = "True False None NotImplemented __name__ __file__ __doc__ __debug__"
+
+[[context]]
+name = "long braces"
+end = "}"
+end_ink = "sub"
+numbers = "peach"
+calls = "blue"
+types = "yellow"
+marks = "sub"
+rules = [
+  { at = "#", line = true, ink = "dim", face = "italic" },
+  { at = '"""', enter = 'text long "', ink = "green" },
+  { at = "'''", enter = "text long '", ink = "green" },
+  { at = '"', enter = 'text "', ink = "green" },
+  { at = "'", enter = "text '", ink = "green" },
+  { at = 'r"""', alone = true, enter = 'raw long "', ink = "green" },
+  { at = "r'''", alone = true, enter = "raw long '", ink = "green" },
+  { at = 'r"', alone = true, enter = 'raw "', ink = "green" },
+  { at = "r'", alone = true, enter = "raw '", ink = "green" },
+  { at = 'f"""', alone = true, enter = 'form long "', ink = "green" },
+  { at = "f'''", alone = true, enter = "form long '", ink = "green" },
+  { at = 'f"', alone = true, enter = 'form "', ink = "green" },
+  { at = "f'", alone = true, enter = "form '", ink = "green" },
+  { at = "{", enter = "long braces", ink = "sub" },
+]
+[context.words]
+mauve = """
+and as assert async await break class continue def del elif else except finally for from global if
+import in is lambda nonlocal not or pass raise return try while with yield
+"""
+red = "self cls"
+yellow = "bool bytearray bytes complex dict float frozenset int list object set str tuple"
+peach = "True False None NotImplemented __name__ __file__ __doc__ __debug__"
+
+[[context]]
+name = 'text long "'
+ink = "green"
+end = '"""'
+escape = '\'
+
+[[context]]
+name = "text long '"
+ink = "green"
+end = "'''"
+escape = '\'
+
+[[context]]
+name = 'text "'
+ink = "green"
+end = '"'
+line = true
+escape = '\'
+
+[[context]]
+name = "text '"
+ink = "green"
+end = "'"
+line = true
+escape = '\'
+
+[[context]]
+name = 'raw long "'
+ink = "green"
+end = '"""'
+rules = [
+  { at = '\\', ink = "green" },
+  { at = "\\\"", ink = "green" },
+  { at = "\\'", ink = "green" },
+]
+
+[[context]]
+name = "raw long '"
+ink = "green"
+end = "'''"
+rules = [
+  { at = '\\', ink = "green" },
+  { at = "\\\"", ink = "green" },
+  { at = "\\'", ink = "green" },
+]
+
+[[context]]
+name = 'raw "'
+ink = "green"
+end = '"'
+line = true
+rules = [
+  { at = '\\', ink = "green" },
+  { at = "\\\"", ink = "green" },
+  { at = "\\'", ink = "green" },
+]
+
+[[context]]
+name = "raw '"
+ink = "green"
+end = "'"
+line = true
+rules = [
+  { at = '\\', ink = "green" },
+  { at = "\\\"", ink = "green" },
+  { at = "\\'", ink = "green" },
+]
+
+[[context]]
+name = 'form long "'
+ink = "green"
+end = '"""'
+escape = '\'
+rules = [
+  { at = "{{", ink = "pink" },
+  { at = "}}", ink = "pink" },
+  { at = "{", enter = "long hole", ink = "pink" },
+]
+
+[[context]]
+name = "form long '"
+ink = "green"
+end = "'''"
+escape = '\'
+rules = [
+  { at = "{{", ink = "pink" },
+  { at = "}}", ink = "pink" },
+  { at = "{", enter = "long hole", ink = "pink" },
+]
+
+[[context]]
+name = 'form "'
+ink = "green"
+end = '"'
+line = true
+escape = '\'
+rules = [
+  { at = "{{", ink = "pink" },
+  { at = "}}", ink = "pink" },
+  { at = "{", enter = "hole", ink = "pink" },
+]
+
+[[context]]
+name = "form '"
+ink = "green"
+end = "'"
+line = true
+escape = '\'
+rules = [
+  { at = "{{", ink = "pink" },
+  { at = "}}", ink = "pink" },
+  { at = "{", enter = "hole", ink = "pink" },
+]
+
+[[context]]
+name = 'raw form long "'
+ink = "green"
+end = '"""'
+rules = [
+  { at = '\\', ink = "green" },
+  { at = "\\\"", ink = "green" },
+  { at = "\\'", ink = "green" },
+  { at = "{{", ink = "pink" },
+  { at = "}}", ink = "pink" },
+  { at = "{", enter = "long hole", ink = "pink" },
+]
+
+[[context]]
+name = "raw form long '"
+ink = "green"
+end = "'''"
+rules = [
+  { at = '\\', ink = "green" },
+  { at = "\\\"", ink = "green" },
+  { at = "\\'", ink = "green" },
+  { at = "{{", ink = "pink" },
+  { at = "}}", ink = "pink" },
+  { at = "{", enter = "long hole", ink = "pink" },
+]
+
+[[context]]
+name = 'raw form "'
+ink = "green"
+end = '"'
+line = true
+rules = [
+  { at = '\\', ink = "green" },
+  { at = "\\\"", ink = "green" },
+  { at = "\\'", ink = "green" },
+  { at = "{{", ink = "pink" },
+  { at = "}}", ink = "pink" },
+  { at = "{", enter = "hole", ink = "pink" },
+]
+
+[[context]]
+name = "raw form '"
+ink = "green"
+end = "'"
+line = true
+rules = [
+  { at = '\\', ink = "green" },
+  { at = "\\\"", ink = "green" },
+  { at = "\\'", ink = "green" },
+  { at = "{{", ink = "pink" },
+  { at = "}}", ink = "pink" },
+  { at = "{", enter = "hole", ink = "pink" },
+]

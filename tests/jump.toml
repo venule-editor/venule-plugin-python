@@ -1,0 +1,41 @@
+[[test]]
+name = "to the tests"
+open = "src/shop/cart.py"
+keys = " aj"
+files = { "pyproject.toml" = "", "src/shop/cart.py" = "", "tests/test_cart.py" = "" }
+[test.expect]
+file = "tests/test_cart.py"
+
+[[test]]
+name = "and back, to the nearest one of that name"
+open = "tests/shop/test_cart.py"
+keys = " aj"
+files = { "pyproject.toml" = "", "src/shop/cart.py" = "", "src/admin/cart.py" = "", "tests/shop/test_cart.py" = "" }
+[test.expect]
+file = "src/shop/cart.py"
+
+[[test]]
+name = "if several are as near it asks"
+open = "tests/test_cart.py"
+keys = " aj"
+files = { "pyproject.toml" = "", "src/shop/cart.py" = "", "src/admin/cart.py" = "", "tests/test_cart.py" = "" }
+[test.expect]
+list = ["src/admin/cart.py", "src/shop/cart.py"]
+
+[[test]]
+name = "a file without tests gets some"
+open = "src/shop/cart.py"
+keys = " aj"
+files = { "pyproject.toml" = "", "src/shop/cart.py" = "" }
+[test.expect]
+file = "tests/test_cart.py"
+text = "from shop import cart\n\n\ndef test_cart():\n    assert cart\n"
+message = "tests/test_cart.py is new. :w saves it"
+
+[[test]]
+name = "a colon indents the next line"
+open = "a.py"
+keys = "A<Enter>pass<Esc>"
+files = { "a.py" = "def f():\n" }
+[test.expect]
+text = "def f():\n    pass\n"

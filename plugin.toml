@@ -1,0 +1,135 @@
+name = "venule-python"
+version = "0.1.0"
+about = "Python for Venule: colours, type checking, Ruff, uv and Poetry"
+api = 1
+
+# The only programs main.lua may run.
+programs = [
+  ".venv/bin/ruff", "venv/bin/ruff", "ruff",
+  ".venv/bin/mypy", "venv/bin/mypy", "mypy",
+  ".venv/bin/basedpyright", "venv/bin/basedpyright", "basedpyright",
+  ".venv/bin/pyright", "venv/bin/pyright", "pyright",
+  ".venv/bin/ty", "venv/bin/ty", "ty",
+  ".venv/bin/python", "venv/bin/python", "python3",
+  "uv", "poetry",
+]
+
+# A project is the nearest folder with one of these.
+root = ["pyproject.toml", "uv.lock", "setup.cfg", "setup.py", "requirements.txt", "Pipfile", "manage.py", ".venv"]
+
+[[language]]
+name = "python"
+files = ["*.py", "*.pyi", "*.pyw"]
+syntax = "syntax/python.toml"
+ink = "yellow"
+comment = "#"
+indent_end = [":"]
+indent = 4
+
+# The first server is used unless config.toml names another one. basedpyright and ty find .venv
+# by themselves. In a workspace uv.lock is at the top, so all its packages share one server.
+[[server]]
+name = "basedpyright"
+program = "basedpyright-langserver"
+args = ["--stdio"]
+languages = { python = "python" }
+root = ["uv.lock", "pyrightconfig.json", "pyproject.toml", "setup.cfg", "setup.py", "requirements.txt", "Pipfile", ".git"]
+install = "uv tool install basedpyright"
+settings = { basedpyright = { analysis = { typeCheckingMode = "standard" } } }
+
+[[server]]
+name = "ty"
+program = "ty"
+args = ["server"]
+languages = { python = "python" }
+root = ["uv.lock", "ty.toml", "pyproject.toml", "setup.cfg", "setup.py", "requirements.txt", "Pipfile", ".git"]
+install = "uv tool install ty"
+
+[[server]]
+name = "pyright"
+program = "pyright-langserver"
+args = ["--stdio"]
+languages = { python = "python" }
+root = ["uv.lock", "pyrightconfig.json", "pyproject.toml", "setup.cfg", "setup.py", "requirements.txt", "Pipfile", ".git"]
+install = "npm install -g pyright"
+
+# The first one whose file is there. A project that has Black wants its code to look like that.
+[[formatter]]
+program = ".venv/bin/black"
+args = ["--quiet", "--stdin-filename", "{file}", "-"]
+languages = ["python"]
+config = [".venv/bin/black"]
+
+[[formatter]]
+program = "venv/bin/black"
+args = ["--quiet", "--stdin-filename", "{file}", "-"]
+languages = ["python"]
+config = ["venv/bin/black"]
+
+[[formatter]]
+program = ".venv/bin/ruff"
+args = ["format", "--stdin-filename", "{file}", "-"]
+languages = ["python"]
+config = [".venv/bin/ruff"]
+
+[[formatter]]
+program = "venv/bin/ruff"
+args = ["format", "--stdin-filename", "{file}", "-"]
+languages = ["python"]
+config = ["venv/bin/ruff"]
+
+[[formatter]]
+program = "ruff"
+args = ["format", "--stdin-filename", "{file}", "-"]
+languages = ["python"]
+
+[[command]]
+title = "Check the project"
+name = "check"
+menu = "ak"
+hint = "check project"
+languages = ["python"]
+run = "check"
+
+[[command]]
+title = "Fix what Ruff can in this file, and sort its imports"
+name = "fix"
+menu = "ax"
+hint = "fix and sort imports"
+languages = ["python"]
+run = "fix"
+
+[[command]]
+title = "Explain a rule of Ruff"
+name = "explain"
+menu = "ah"
+hint = "explain rule"
+languages = ["python"]
+run = "explain"
+
+[[command]]
+title = "Run this file"
+name = "python"
+menu = "ae"
+hint = "run file"
+languages = ["python"]
+run = "run_file"
+
+[[command]]
+title = "Packages, with uv, Poetry or pip"
+name = "packages"
+menu = "ac"
+hint = "packages"
+languages = ["python"]
+run = "packages"
+
+[[command]]
+title = "Jump between code and its tests"
+menu = "aj"
+hint = "code and tests"
+languages = ["python"]
+run = "code_and_tests"
+
+[[setting]]
+name = "check"
+default = "ruff"

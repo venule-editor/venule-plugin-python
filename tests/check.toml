@@ -1,0 +1,159 @@
+[[test]]
+name = "Ruff's problems, and ]d goes to the byte"
+open = "src/shop.py:1"
+keys = " ak]d"
+[test.files]
+"pyproject.toml" = ""
+".venv/bin/ruff" = ""
+"src/shop.py" = "def f():\n    é = 'ü'; import os\n"
+[[test.runs]]
+command = ".venv/bin/ruff check --output-format json-lines --no-fix ."
+code = 1
+out = '''
+{"cell":null,"code":"F401","end_location":{"column":23,"row":2},"filename":"src/shop.py","fix":null,"location":{"column":21,"row":2},"message":"`os` imported but unused","name":"unused-import","noqa_row":2,"severity":"error","url":"https://docs.astral.sh/ruff/rules/unused-import"}
+{"cell":null,"code":"invalid-syntax","end_location":{"column":6,"row":1},"filename":"/p/src/b.py","fix":null,"location":{"column":5,"row":1},"message":"Expected an identifier","name":"invalid-syntax","noqa_row":null,"severity":"error","url":null}
+'''
+[test.expect]
+cursor = "2:23"
+problems = ["src/shop.py:2: `os` imported but unused (F401)", "src/b.py:1: Expected an identifier (invalid-syntax)"]
+
+[[test]]
+name = "two checkers, side by side"
+open = "a.py"
+keys = " ak"
+config = "[plugins.venule-python]\ncheck = \"ruff mypy\"\n"
+files = { "pyproject.toml" = "", "a.py" = "x: int = ''\n" }
+[[test.runs]]
+command = "ruff check --output-format json-lines --no-fix ."
+[[test.runs]]
+command = "mypy --show-column-numbers --show-error-end --no-pretty --no-error-summary --no-color-output --exclude ^venv/ ."
+code = 1
+out = '''
+a.py:1:10:1:11: error: Incompatible types in assignment (expression has type "str", variable has type "int")  [assignment]
+a.py:1:10:1:11: note: See the docs
+'''
+[test.expect]
+problems = ["a.py:1: Incompatible types in assignment (expression has type \"str\", variable has type \"int\")"]
+message = "1 error. ]d goes there, Space o shows more"
+
+[[test]]
+name = "mypy's own settings say what it checks"
+open = "a.py"
+keys = " ak"
+config = "[plugins.venule-python]\ncheck = \"mypy\"\n"
+files = { "pyproject.toml" = "[tool.mypy]\nstrict = true\nfiles = [\"src\"]\n\n[tool.ruff]\n", "a.py" = "" }
+[[test.runs]]
+command = "mypy --show-column-numbers --show-error-end --no-pretty --no-error-summary --no-color-output"
+[test.expect]
+message = "No problems"
+
+[[test]]
+name = "ty"
+open = "b.py"
+keys = " ak"
+config = "[plugins.venule-python]\ncheck = \"ty\"\n"
+files = { "pyproject.toml" = "", "a.py" = "l\n", "b.py" = "" }
+[[test.runs]]
+command = "ty check --output-format concise --color never"
+code = 1
+out = "a.py:1:1: error[unresolved-reference] Name `l` used when not defined\nFound 1 diagnostic\n"
+[test.expect]
+problems = ["a.py:1: Name `l` used when not defined (unresolved-reference)"]
+message = "1 error. Space d lists them, Space o shows more"
+
+[[test]]
+name = "basedpyright"
+open = "a.py"
+keys = " ak"
+config = "[plugins.venule-python]\ncheck = \"basedpyright\"\n"
+files = { "pyproject.toml" = "", "a.py" = "import sys\n" }
+[[test.runs]]
+command = "basedpyright --outputjson"
+code = 1
+out = '''{"generalDiagnostics":[{"file":"/p/a.py","severity":"warning","message":"Import \"sys\" is not accessed","range":{"start":{"line":0,"character":7},"end":{"line":0,"character":10}},"rule":"reportUnusedImport"},{"file":"/p/a.py","severity":"information","message":"no","range":{"start":{"line":0,"character":7},"end":{"line":0,"character":10}}}]}'''
+[test.expect]
+problems = ["a.py:1: Import \"sys\" is not accessed (reportUnusedImport)"]
+message = "1 warning. ]d goes there, Space o shows more"
+
+[[test]]
+name = "a mistake in Ruff's settings"
+open = "a.py"
+keys = " ak"
+files = { "pyproject.toml" = "", "a.py" = "" }
+[[test.runs]]
+command = "ruff check --output-format json-lines --no-fix ."
+code = 2
+err = "ruff failed\n  Cause: Failed to parse pyproject.toml"
+[test.expect]
+message = "ruff did not work"
+output = "ruff failed\n  Cause: Failed to parse pyproject.toml"
+
+[[test]]
+name = "a checker that nobody knows"
+open = "a.py"
+keys = " ak"
+config = "[plugins.venule-python]\ncheck = \"pylint\"\n"
+files = { "pyproject.toml" = "", "a.py" = "" }
+[test.expect]
+message = "There is no checker called pylint. There are ruff, mypy, basedpyright, pyright and ty"
+
+[[test]]
+name = "explains the rule on this line"
+open = "a.py"
+keys = " ak ah<Enter>"
+files = { "pyproject.toml" = "", "a.py" = "import os\n" }
+[[test.runs]]
+command = "ruff check --output-format json-lines --no-fix ."
+code = 1
+out = '{"code":"F401","end_location":{"column":10,"row":1},"filename":"/p/a.py","location":{"column":8,"row":1},"message":"`os` imported but unused"}'
+[[test.runs]]
+command = "ruff rule F401"
+out = "# unused-import (F401)"
+[test.expect]
+output = "# unused-import (F401)"
+
+[[test]]
+name = "Ruff fixes the text on screen, and the cursor's line stays"
+open = "a.py:4"
+keys = " ax"
+files = { "pyproject.toml" = "", "a.py" = "import sys\nimport os\n\nprint(os)\n" }
+[[test.runs]]
+command = "ruff check --fix-only --extend-select I --stdin-filename a.py -"
+out = "import os\n\nprint(os)\n"
+err = "Fixed 1 error."
+[test.expect]
+text = "import os\n\nprint(os)\n"
+message = "Fixed. u takes it back"
+
+[[test]]
+name = "nothing to fix"
+open = "a.py"
+keys = " ax"
+files = { "pyproject.toml" = "", "a.py" = "x = 1\n" }
+[[test.runs]]
+command = "ruff check --fix-only --extend-select I --stdin-filename a.py -"
+out = "x = 1\n"
+[test.expect]
+message = "Nothing to fix"
+
+[[test]]
+name = "formats with Black if the project has it"
+open = "a.py"
+keys = " af"
+files = { "pyproject.toml" = "", ".venv/bin/black" = "", ".venv/bin/ruff" = "", "a.py" = "x=1\n" }
+[[test.runs]]
+command = ".venv/bin/black --quiet --stdin-filename a.py -"
+out = "x = 1\n"
+[test.expect]
+text = "x = 1\n"
+
+[[test]]
+name = "and with Ruff if not"
+open = "a.py"
+keys = " af"
+files = { "pyproject.toml" = "", "a.py" = "x=1\n" }
+[[test.runs]]
+command = "ruff format --stdin-filename a.py -"
+out = "x = 1\n"
+[test.expect]
+text = "x = 1\n"

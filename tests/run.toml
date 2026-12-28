@@ -1,0 +1,83 @@
+[[test]]
+name = "a file runs with the project's Python"
+open = "hello.py"
+keys = " ae"
+files = { "pyproject.toml" = "", ".venv/pyvenv.cfg" = "", "hello.py" = "print(1)\n" }
+[[test.runs]]
+command = ".venv/bin/python -u hello.py"
+out = "1"
+[test.expect]
+message = "hello.py is done"
+output = "1"
+
+[[test]]
+name = "a file in a package runs as a module"
+open = "src/shop/cart.py"
+keys = " ae"
+files = { "pyproject.toml" = "", "uv.lock" = "", "src/shop/__init__.py" = "", "src/shop/cart.py" = "from . import x\n" }
+[[test.runs]]
+command = "uv run python -u -m shop.cart"
+code = 1
+[test.expect]
+message = "src/shop/cart.py ended with code 1"
+
+[[test]]
+name = "a script that names its own packages"
+open = "a.py"
+keys = " ae"
+files = { "a.py" = "# /// script\n# dependencies = [\"rich\"]\n# ///\n" }
+[[test.runs]]
+command = "uv run --script a.py"
+[test.expect]
+message = "a.py is done"
+
+[[test]]
+name = "without anything else it is python3"
+open = "a.py"
+keys = " ae"
+files = { "a.py" = "" }
+[[test.runs]]
+command = "python3 -u a.py"
+[test.expect]
+message = "a.py is done"
+
+[[test]]
+name = "uv takes what you add"
+open = "a.py"
+keys = " acadd<Enter>'httpx[http2]' --dev<Enter>"
+files = { "pyproject.toml" = "", "uv.lock" = "", "a.py" = "" }
+[[test.runs]]
+command = "uv add httpx[http2] --dev"
+[test.expect]
+message = "uv add 'httpx[http2]' --dev is done"
+
+[[test]]
+name = "Poetry"
+open = "a.py"
+keys = " acupdate<Enter><Enter>"
+files = { "pyproject.toml" = "[tool.poetry]\n", "a.py" = "" }
+[[test.runs]]
+command = "poetry update"
+code = 1
+[test.expect]
+message = "poetry update failed"
+
+[[test]]
+name = "pip in the project's environment"
+open = "a.py"
+keys = " acrequirements<Enter><Enter>"
+files = { "requirements.txt" = "", "venv/pyvenv.cfg" = "", "a.py" = "" }
+[[test.runs]]
+command = "venv/bin/python -m pip install -r requirements.txt"
+[test.expect]
+message = "pip install -r requirements.txt is done"
+
+[[test]]
+name = "an environment that uv made has no pip"
+open = "a.py"
+keys = " aclist --out<Enter><Enter>"
+files = { "requirements.txt" = "", ".venv/pyvenv.cfg" = "home = /usr/bin\nuv = 0.9.0\n", "a.py" = "" }
+[[test.runs]]
+command = "uv pip list --outdated"
+[test.expect]
+message = "pip list --outdated is done"
